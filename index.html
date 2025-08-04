@@ -11,7 +11,7 @@
             --primary-dark: #2563eb;
             --secondary-color: #f8fafc;
             --text-primary: #1e293b;
-            --text-secondary: #64748b;
+            --text-secondary: #475569;
             --border-color: #e2e8f0;
             --success-color: #10b981;
             --error-color: #ef4444;
@@ -42,7 +42,7 @@
             border-radius: 24px;
             box-shadow: var(--shadow-lg);
             overflow: hidden;
-            max-width: 900px;
+            max-width: 1000px;
             width: 100%;
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -50,7 +50,7 @@
         }
 
         .content-section {
-            padding: 60px 40px;
+            padding: 60px 50px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -137,7 +137,7 @@
             border: 2px solid var(--border-color);
             border-radius: 12px;
             font-size: 1rem;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             background: var(--white);
             font-family: inherit;
         }
@@ -151,6 +151,8 @@
 
         .form-input:hover:not(:focus) {
             border-color: #cbd5e1;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
         }
 
         .form-input.error {
@@ -169,6 +171,15 @@
             margin-top: 8px;
             display: none;
             font-weight: 500;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .error-message.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .submit-btn {
@@ -181,19 +192,22 @@
             font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             margin-bottom: 20px;
             font-family: inherit;
+            position: relative;
+            overflow: hidden;
         }
 
-        .submit-btn:hover {
+        .submit-btn:hover:not(:disabled) {
             background: var(--primary-dark);
             transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
         }
 
-        .submit-btn:active {
-            transform: translateY(0);
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
         }
 
         .submit-btn:disabled {
@@ -207,7 +221,7 @@
             color: var(--text-secondary);
             font-size: 0.9rem;
             text-align: center;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .success-message {
@@ -219,7 +233,27 @@
             font-weight: 500;
             margin-bottom: 20px;
             display: none;
-            animation: slideIn 0.5s ease;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .success-message.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         .theme-toggle {
@@ -232,7 +266,7 @@
             width: 50px;
             height: 50px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow: var(--shadow);
             z-index: 1000;
         }
@@ -241,6 +275,10 @@
             background: var(--primary-dark);
             transform: scale(1.1);
             box-shadow: var(--shadow-lg);
+        }
+
+        .theme-toggle:active {
+            transform: scale(1.05);
         }
 
         .theme-toggle svg {
@@ -322,6 +360,24 @@
             100% { left: 100%; }
         }
 
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1200px;
+            }
+            
+            .content-section {
+                padding: 80px 70px;
+            }
+            
+            .title {
+                font-size: 3rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
         @media (max-width: 768px) {
             .container {
                 grid-template-columns: 1fr;
@@ -369,11 +425,33 @@
                 font-size: 1.75rem;
             }
         }
+
+        @media (max-width: 375px) {
+            .privacy-note {
+                font-size: 0.85rem;
+                line-height: 1.5;
+                padding: 0 10px;
+            }
+            
+            .content-section {
+                padding: 25px 15px;
+            }
+            
+            .form-input {
+                padding: 14px 16px;
+                font-size: 0.95rem;
+            }
+            
+            .submit-btn {
+                padding: 14px 24px;
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <button class="theme-toggle" onclick="toggleTheme()">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
             <svg fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
             </svg>
@@ -395,21 +473,23 @@
             </div>
 
             <div class="form-container">
+                <div aria-live="polite" aria-atomic="true" class="sr-only" id="announcements"></div>
+                
                 <div class="success-message" id="successMessage">
                     Thank you for subscribing! We'll keep you updated with the latest opportunities.
                 </div>
 
-                <form id="newsletterForm">
+                <form id="newsletterForm" novalidate>
                     <div class="form-group">
                         <label for="fullName" class="form-label">Full Name</label>
-                        <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required>
-                        <div class="error-message" id="nameError">Please enter your full name</div>
+                        <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required aria-describedby="nameError">
+                        <div class="error-message" id="nameError" role="alert">Please enter your full name</div>
                     </div>
 
                     <div class="form-group">
                         <label for="email" class="form-label">Email Address</label>
-                        <input type="email" id="email" class="form-input" placeholder="Enter your email address" required>
-                        <div class="error-message" id="emailError">Please enter a valid email address</div>
+                        <input type="email" id="email" class="form-input" placeholder="Enter your email address" required aria-describedby="emailError">
+                        <div class="error-message" id="emailError" role="alert">Please enter a valid email address</div>
                     </div>
 
                     <button type="submit" class="submit-btn" id="submitBtn">
@@ -462,57 +542,78 @@
             const fullName = document.getElementById('fullName').value.trim();
             const email = document.getElementById('email').value.trim();
             const submitBtn = document.getElementById('submitBtn');
+            const announcements = document.getElementById('announcements');
             
             clearErrors();
             
             let isValid = true;
+            let errorMessages = [];
             
             if (!fullName) {
                 showError('nameError', 'Please enter your full name');
+                errorMessages.push('Name is required');
                 isValid = false;
             } else if (fullName.length < 2) {
                 showError('nameError', 'Name must be at least 2 characters long');
+                errorMessages.push('Name must be at least 2 characters long');
                 isValid = false;
             }
             
-            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
             if (!email) {
                 showError('emailError', 'Please enter your email address');
+                errorMessages.push('Email is required');
                 isValid = false;
             } else if (!emailRegex.test(email)) {
                 showError('emailError', 'Please enter a valid email address');
+                errorMessages.push('Email format is invalid');
                 isValid = false;
             }
             
-            if (isValid) {
-                submitBtn.textContent = 'Subscribing...';
-                submitBtn.disabled = true;
-                submitBtn.classList.add('loading');
-                
-                setTimeout(() => {
-                    try {
-                        const subscriber = {
-                            name: fullName,
-                            email: email,
-                            subscribedAt: new Date().toISOString()
-                        };
-                        localStorage.setItem('newsletterSubscription', JSON.stringify(subscriber));
-                    } catch (error) {
-                        console.log('LocalStorage not available, continuing without storage');
-                    }
-                    
-                    const successMsg = document.getElementById('successMessage');
-                    const form = document.getElementById('newsletterForm');
-                    
-                    if (successMsg && form) {
-                        successMsg.style.display = 'block';
-                        form.style.display = 'none';
-                        successMsg.classList.add('pulse');
-                    }
-                    
-                    submitBtn.classList.remove('loading');
-                }, 1500);
+            if (!isValid) {
+                announcements.textContent = 'Form has errors: ' + errorMessages.join(', ');
+                return;
             }
+            
+            submitBtn.textContent = 'Subscribing...';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+            
+            setTimeout(() => {
+                try {
+                    const subscriber = {
+                        name: fullName,
+                        email: email,
+                        subscribedAt: new Date().toISOString()
+                    };
+                    localStorage.setItem('newsletterSubscription', JSON.stringify(subscriber));
+                } catch (error) {
+                    console.log('LocalStorage not available, continuing without storage');
+                }
+                
+                const successMsg = document.getElementById('successMessage');
+                const form = document.getElementById('newsletterForm');
+                
+                if (successMsg && form) {
+                    successMsg.classList.add('show');
+                    form.style.display = 'none';
+                    successMsg.classList.add('pulse');
+                    
+                    announcements.textContent = 'Successfully subscribed to newsletter!';
+                    
+                    setTimeout(() => {
+                        successMsg.classList.remove('show');
+                        form.style.display = 'block';
+                        form.reset();
+                        clearErrors();
+                        submitBtn.textContent = 'Subscribe to Newsletter';
+                        submitBtn.disabled = false;
+                        announcements.textContent = '';
+                    }, 4000);
+                }
+                
+                submitBtn.classList.remove('loading');
+            }, 1500);
         });
         
         function showError(elementId, message) {
@@ -521,7 +622,7 @@
             
             if (errorElement && inputElement) {
                 errorElement.textContent = message;
-                errorElement.style.display = 'block';
+                errorElement.classList.add('show');
                 inputElement.classList.remove('success');
                 inputElement.classList.add('error');
                 inputElement.classList.add('pulse');
@@ -537,13 +638,14 @@
             const inputs = document.querySelectorAll('.form-input');
             
             errorMessages.forEach(error => {
-                error.style.display = 'none';
+                error.classList.remove('show');
             });
             
             inputs.forEach(input => {
                 input.classList.remove('error', 'success');
             });
         }
+
         const nameInput = document.getElementById('fullName');
         const emailInput = document.getElementById('email');
         
@@ -551,7 +653,7 @@
             nameInput.addEventListener('input', function() {
                 const nameError = document.getElementById('nameError');
                 if (this.value.trim().length >= 2) {
-                    if (nameError) nameError.style.display = 'none';
+                    if (nameError) nameError.classList.remove('show');
                     this.classList.remove('error');
                     this.classList.add('success');
                 } else {
@@ -563,9 +665,9 @@
         if (emailInput) {
             emailInput.addEventListener('input', function() {
                 const emailError = document.getElementById('emailError');
-                const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+                const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
                 if (emailRegex.test(this.value.trim())) {
-                    if (emailError) emailError.style.display = 'none';
+                    if (emailError) emailError.classList.remove('show');
                     this.classList.remove('error');
                     this.classList.add('success');
                 } else {
@@ -573,7 +675,6 @@
                 }
             });
         }
-        
         
         document.addEventListener('DOMContentLoaded', function() {
             try {
